@@ -1,0 +1,38 @@
+.cuadrado_fondo {
+    width: 600px;
+    height: 600px;
+    background-color: beige;
+    padding: 0px;
+    margin: 0px;
+}
+
+.cuadrado_rojo {
+    margin-top: 0px;
+    margin-left: 400px;
+    width: 40px;
+    height: 40px;
+    background-color: red;
+    text-align: center;
+    color: white;
+    padding: 80px;
+}
+
+.cuadrado_naranja {
+    margin-top: 0px;
+    margin-left: 200px;
+    width: 60px;
+    height: 26px;
+    background-color: orange;
+    text-align: center;
+    color: white;
+    padding: 87px 70px 87px 70px;
+}
+
+.cuadrado_verde {
+    width: 40px;
+    height: 40px;
+    background-color: green;
+    text-align: center;
+    color: white;
+    padding: 80px;
+}

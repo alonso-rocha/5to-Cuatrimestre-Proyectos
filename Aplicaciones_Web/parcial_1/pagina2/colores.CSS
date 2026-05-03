@@ -1,0 +1,46 @@
+body {
+    background-color: white;
+    margin: 0;
+    padding: 0;
+}
+
+.cuadrado {
+    width: 200px;
+    height: 200px;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+}
+
+#rojo {
+    background-color: red;
+    margin: 2px;
+    top: 0px;
+    left: 0px;
+}
+
+#verde {
+    background-color: green;
+    border: 2px solid black;
+    top: 202px;
+    left: 202px;
+}
+
+#azul {
+    background-color: blue;
+    border: 2px solid black;
+    top: 404px;
+    left: 404px;
+}
+
+#amarillo {
+    background-color: yellow;
+    border: 2px solid black;
+    top: 606px;
+    left: 606px;
+    color: black;
+}

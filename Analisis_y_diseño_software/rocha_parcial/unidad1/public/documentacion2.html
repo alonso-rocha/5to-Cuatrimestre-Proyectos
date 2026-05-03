@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metodologías de Desarrollo de SW</title>
+    <link rel="stylesheet" href="styles2.css">
+</head>
+<body>
+    <div class="container">
+        
+        <h1>METODOLOGÍAS DE DESARROLLO DE SW</h1>
+        <h2>¿Qué es una metodología de desarrollo de software?</h2>
+        <p class="intro-text">Las metodologías de desarrollo de software son un conjunto de técnicas y métodos organizativos que se aplican para diseñar soluciones de software informático. El objetivo de las distintas metodologías es el de intentar organizar los equipos de trabajo para que estos desarrollen las funciones de un programa de la mejor manera posible.</p>
+        
+        <h2 class="titulo-tipos">TIPOS DE METODOLOGÍAS</h2>
+
+        <hr class="linea-divisora">
+
+        <div class="metodologia-botones">
+            <div class="fila">
+                <button class="btn cascada" onclick="abrirModal('Vista de Cascada', 'imagenes/cascada.png')">CASCADA</button>
+                <button class="btn modelo-v" onclick="abrirModal('Vista de Modelo V', 'imagenes/modelov.png')">MODELO V</button>
+                <button class="btn agiles" onclick="abrirModal('Vista de Metodologías Ágiles', 'imagenes/agiles.png')">ÁGILES</button>
+                <button class="btn scrum" onclick="abrirModal('Vista de Scrum', 'imagenes/scrum.png')">SCRUM</button>
+            </div>
+            <div class="fila">
+                <button class="btn kanban" onclick="abrirModal('Vista de Kanban', 'imagenes/kanban.png')">KANBAN</button>
+                <button class="btn xp" onclick="abrirModal('Vista de XP', 'imagenes/xp.png')">XP</button>
+                <button class="btn hibridas" onclick="abrirModal('Vista de Metodologías Híbridas', 'imagenes/hibridas.png')">HÍBRIDAS</button>
+            </div>
+        </div>
+
+        <hr class="linea-divisora">
+
+        <h3 class="titulo-tablero">LINK A TABLERO DE TRABAJO</h3>
+        <a href="https://sampresa04.atlassian.net/jira/software/projects/SCRUM/boards/1?jql=" class="btn-outline">---- JIRA ----</a>
+
+        <hr class="linea-divisora">
+
+        <div class="seccion-regresar">
+            <a href="/" class="btn-outline">---- REGRESAR MENÚ PRINCIPAL ----</a>
+        </div>
+
+        <div class="texto-final">
+            <p class="alumno">Frase Motivadora:</p>
+            <p> " YO SOLO QUERIA CORRER "</p>
+            <p class="alumno">Alumna: Samantha Presa Rodríguez</p>
+        </div>
+
+        <hr class="linea-divisora">
+
+    </div>
+
+    <div id="miModal" class="modal-fondo">
+        <div class="modal-contenido">
+            <div class="modal-cabecera">
+                <h3 id="tituloModal">Título Dinámico</h3>
+                <button id="cerrarModal" class="btn-cerrar">&times;</button>
+            </div>
+            <div class="modal-cuerpo">
+                <img id="imagenModal" src="" alt="Diagrama de metodología" class="img-fluida">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Obtenemos los elementos del Modal único
+        const modal = document.getElementById('miModal');
+        const tituloModal = document.getElementById('tituloModal');
+        const imagenModal = document.getElementById('imagenModal');
+        const btnCerrar = document.getElementById('cerrarModal');
+
+        // Esta función recibe el título y la ruta de la imagen desde el botón
+        function abrirModal(titulo, rutaImagen) {
+            tituloModal.textContent = titulo; // Cambia el texto de arriba
+            imagenModal.src = rutaImagen;     // Cambia la imagen
+            modal.style.display = 'flex';     // Muestra la carta
+        }
+
+        // Función para cerrar con la "X"
+        btnCerrar.addEventListener('click', () => {
+            modal.style.display = 'none';
+            imagenModal.src = ""; // Limpiamos la imagen al cerrar
+        });
+
+        // Función para cerrar si das clic en lo negro (afuera de la carta)
+        window.addEventListener('click', (evento) => {
+            if (evento.target === modal) {
+                modal.style.display = 'none';
+                imagenModal.src = ""; 
+            }
+        });
+    </script>
+</body>
+</html>

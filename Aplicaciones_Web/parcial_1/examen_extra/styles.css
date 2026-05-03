@@ -1,0 +1,36 @@
+.cuadro_fondo {
+    width: 600px;
+    height: 600px;
+    background-color: aqua;
+}
+
+
+.cuadro_uno {
+    width: 200px;
+    height: 112px;
+    background-color: green;
+    text-align: center;
+    padding-top: 84px;
+    color: white;
+    margin-left: 400px;
+}
+
+.cuadro_dos {
+    width: 200px;
+    height: 112px;
+    background-color: salmon;
+    text-align: center;
+    padding-top: 84px;
+    color: white;
+    margin-left: 200px;
+}
+
+.cuadro_tres {
+    width: 200px;
+    height: 112px;
+    background-color: violet;
+    text-align: center;
+    padding-top: 83px;
+    color: white;
+    margin-left: 400px;
+}

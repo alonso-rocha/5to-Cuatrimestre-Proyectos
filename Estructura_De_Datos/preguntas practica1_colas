@@ -1,0 +1,19 @@
+1. ¿Qué características fundamentales definen una estructura de datos tipo cola y por qué se considera FIFO (First In, First Out)?
+
+Una estructura de datos tipo cola se caracteriza porque los elementos se insertan al final de la estructura y se eliminan desde el inicio. Esto significa que los datos se procesan en el mismo orden en que fueron agregados. Por esta razón se le conoce como FIFO (First In, First Out), que significa que el primer elemento que entra es el primero que sale. Este comportamiento es muy útil en sistemas donde es importante mantener el orden cronológico de los eventos.
+
+2. ¿Qué ventajas ofrece el uso de una cola para gestionar eventos en un sistema de emergencias en comparación con otras estructuras como pilas o listas enlazadas?
+
+El uso de una cola permite procesar los eventos en el mismo orden en que se generan, lo cual es fundamental en un sistema de emergencias. A diferencia de una pila, donde el último elemento agregado es el primero en salir, la cola asegura que las emergencias se atiendan de forma justa y organizada. Esto ayuda a evitar que eventos más antiguos queden sin atender y permite manejar múltiples emergencias de manera ordenada.
+
+3. ¿Cómo se implementan las operaciones de encolar y desencolar en este ejemplo, y de qué manera aseguran que los eventos se procesen en el orden correcto?
+
+En el ejemplo se implementa una función llamada enqueue, que se encarga de agregar un evento al final de la cola cuando se presiona un botón de emergencia. También se utiliza la función dequeue, que extrae el evento que se encuentra al inicio de la cola para procesarlo. De esta manera, los eventos se atienden en el mismo orden en que fueron generados, asegurando el funcionamiento correcto del método FIFO.
+
+4. ¿Qué posibles problemas podrías encontrar al gestionar una cola en un sistema embebido con recursos limitados (por ejemplo, desbordamiento de la cola) y qué estrategias podrías utilizar para mitigarlos?
+
+Uno de los principales problemas es el desbordamiento de la cola, que ocurre cuando se intenta agregar más eventos de los que la cola puede almacenar. También pueden existir limitaciones de memoria y procesamiento en sistemas embebidos. Para mitigar estos problemas se pueden establecer límites en el tamaño de la cola, utilizar estructuras eficientes como colas circulares y generar alertas cuando la cola esté llena para evitar errores en el sistema.
+
+5. ¿Cómo podrías adaptar o ampliar la implementación de la cola para manejar eventos con diferentes niveles de prioridad o para integrarse con otros sistemas (como comunicación en red) en un entorno real?
+
+La implementación de la cola podría ampliarse utilizando colas de prioridad, donde ciertos eventos como incendios tengan mayor importancia que otros y se atiendan primero. También se podría integrar el sistema con redes o servidores para enviar notificaciones a un centro de monitoreo o a dispositivos móviles. De esta manera, el sistema podría formar parte de una solución más completa de seguridad en edificios inteligentes.

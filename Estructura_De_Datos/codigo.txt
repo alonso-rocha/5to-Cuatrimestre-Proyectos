@@ -1,0 +1,219 @@
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+#include <DHT.h>
+
+/* =====================================================
+   CONFIGURACIÓN DE LA PANTALLA OLED
+   ===================================================== */
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 64
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
+
+#define TEMP_MAX 28.0   // Temperatura máxima permitida
+#define HUM_MAX 60.0    // Humedad máxima permitida
+
+/* =====================================================
+   SENSOR DHT11
+   ===================================================== */
+#define DHTPIN 15
+#define DHTTYPE DHT11
+DHT dht(DHTPIN, DHTTYPE);
+
+/* =====================================================
+   PINES DE ENTRADA / SALIDA
+   ===================================================== */
+#define LED_ALERTA 4     // Foco rojo
+#define LED_OK 2         // Foco verde
+#define BUZZER 26        // Buzzer (antes LED_PIR)
+#define PIR_PIN 5        // Sensor de movimiento
+#define BTN_PIN 13       // Botón para cambiar modo
+
+/* =====================================================
+   PUNTERO A FUNCIÓN (CONTROL DE MODOS)
+   ===================================================== */
+void (*modoActual)();
+
+/* =====================================================
+   PROTOTIPOS DE FUNCIONES
+   ===================================================== */
+void modoDHT();
+void modoPIR();
+void cambiarModo();
+
+/* =====================================================
+   SETUP
+   ===================================================== */
+void setup() {
+  Wire.begin(19, 18);   // SDA, SCL (ESP32)
+
+  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);
+  display.clearDisplay();
+  display.setTextColor(SSD1306_WHITE);
+
+  dht.begin();
+
+  pinMode(LED_ALERTA, OUTPUT);
+  pinMode(LED_OK, OUTPUT);
+  pinMode(BUZZER, OUTPUT);
+  pinMode(PIR_PIN, INPUT);
+  pinMode(BTN_PIN, INPUT_PULLUP);
+
+  modoActual = modoDHT;   // Arranca en modo DHT
+}
+
+/* =====================================================
+   LOOP PRINCIPAL
+   ===================================================== */
+void loop() {
+  cambiarModo();    // Detecta botón
+  modoActual();     // Ejecuta modo activo
+}
+
+/* =====================================================
+   CAMBIO DE MODO CON BOTÓN
+   ===================================================== */
+void cambiarModo() {
+  static bool estadoAnterior = HIGH;
+  bool estadoActual = digitalRead(BTN_PIN);
+
+  // Detecta flanco de bajada (botón presionado)
+  if (estadoAnterior == HIGH && estadoActual == LOW) {
+    if (modoActual == modoDHT)
+      modoActual = modoPIR;
+    else
+      modoActual = modoDHT;
+
+    display.clearDisplay();
+    noTone(BUZZER); // apaga buzzer al cambiar modo
+  }
+
+  estadoAnterior = estadoActual;
+}
+
+/* =====================================================
+   DIBUJOS PARA LA PANTALLA
+   ===================================================== */
+
+// ❄ COPITO DE NIEVE (temperatura normal)
+void dibujarFrio(int x, int y) {
+  display.drawCircle(x, y, 6, SSD1306_WHITE);
+  display.drawLine(x - 8, y, x + 8, y, SSD1306_WHITE);
+  display.drawLine(x, y - 8, x, y + 8, SSD1306_WHITE);
+}
+
+// 🔥 FLAMA (temperatura alta)
+void dibujarFuego(int x, int y) {
+  display.fillTriangle(x, y - 8, x - 6, y + 6, x + 6, y + 6, SSD1306_WHITE);
+}
+
+// 💧 GOTA (humedad alta)
+void dibujarGota(int x, int y) {
+  display.drawCircle(x, y + 3, 4, SSD1306_WHITE);
+  display.drawTriangle(x, y - 6, x - 4, y + 2, x + 4, y + 2, SSD1306_WHITE);
+}
+
+// 🌊 ONDAS (movimiento)
+void dibujarMovimiento() {
+  display.drawCircle(64, 32, 10, SSD1306_WHITE);
+  display.drawCircle(64, 32, 18, SSD1306_WHITE);
+  display.drawCircle(64, 32, 26, SSD1306_WHITE);
+}
+
+/* =====================================================
+   MODO 1: TEMPERATURA Y HUMEDAD
+   ===================================================== */
+void modoDHT() {
+  float t = dht.readTemperature();
+  float h = dht.readHumidity();
+
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setCursor(0, 0);
+  display.println("MODO: TEMP & HUM");
+
+  // Error de sensor
+  if (isnan(t) || isnan(h)) {
+    display.setCursor(0, 20);
+    display.println("ERROR SENSOR");
+    digitalWrite(LED_ALERTA, HIGH);
+    digitalWrite(LED_OK, LOW);
+    tone(BUZZER, 1000);
+    display.display();
+    delay(1000);
+    return;
+  }
+
+  // Mostrar valores
+  display.setCursor(0, 14);
+  display.print("Temp: ");
+  display.print(t, 1);
+  display.println(" C");
+
+  display.print("Hum : ");
+  display.print(h, 1);
+  display.println(" %");
+
+  bool alerta = false;
+
+  // Evaluar temperatura
+  if (t > TEMP_MAX) {
+    dibujarFuego(100, 22);
+    alerta = true;
+  } else {
+    dibujarFrio(100, 22);
+  }
+
+  // Evaluar humedad
+  if (h > HUM_MAX) {
+    dibujarGota(100, 45);
+    alerta = true;
+  }
+
+  // Estado general
+  display.setCursor(0, 52);
+  if (alerta) {
+    display.println("ESTADO: ALERTA");
+    digitalWrite(LED_ALERTA, HIGH);
+    digitalWrite(LED_OK, LOW);
+    tone(BUZZER, 2000);   // 🔊 buzzer ON
+  } else {
+    display.println("ESTADO: OK");
+    digitalWrite(LED_ALERTA, LOW);
+    digitalWrite(LED_OK, HIGH);
+    noTone(BUZZER);
+  }
+
+  display.display();
+  delay(1000);
+}
+
+/* =====================================================
+   MODO 2: SENSOR DE MOVIMIENTO PIR
+   ===================================================== */
+void modoPIR() {
+  bool movimiento = digitalRead(PIR_PIN);
+
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setCursor(0, 0);
+  display.println("MODO: MOVIMIENTO");
+
+  if (movimiento) {
+    display.setCursor(0, 14);
+    display.println("MOVIMIENTO!");
+    dibujarMovimiento();
+    tone(BUZZER, 1500);
+  } else {
+    display.setCursor(0, 14);
+    display.println("SIN MOVIMIENTO");
+    noTone(BUZZER);
+  }
+
+  digitalWrite(LED_ALERTA, LOW);
+  digitalWrite(LED_OK, LOW);
+
+  display.display();
+  delay(300);
+}
+

@@ -1,0 +1,205 @@
+/* Reseteo básico */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    color: #000000;
+}
+
+.container {
+    width: 100%;
+    max-width: 1050px; /* Contenedor más ancho para que quepan los botones largos */
+    text-align: center;
+}
+
+/* Tipografía del encabezado */
+h1 {
+    font-size: 2em;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 1.8em;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+p.intro-text {
+    font-size: 1.1em;
+    line-height: 1.6;
+    max-width: 950px;
+    margin: 30px auto 30px auto;
+    color: #000000;
+}
+
+.titulo-tipos {
+    font-size: 1.8em;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+/* Líneas divisorias */
+.linea-divisora {
+    border: none;
+    border-top: 1px solid #dcdcdc;
+    margin: 35px 0;
+}
+
+/* Botones de colores (más largos) */
+.metodologia-botones {
+    margin: 20px 0;
+}
+
+.fila {
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* Espacio entre botones */
+    margin-bottom: 15px;
+}
+
+.btn {
+    border: none;
+    border-radius: 4px;
+    padding: 12px 0;
+    width: 300px; /* Botones más largos */
+    font-size: 0.85em;
+    font-weight: bold;
+    color: white;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.cascada { background-color: #0d6efd; }
+.modelo-v { background-color: #6c757d; }
+.agiles { background-color: #198754; }
+.scrum { background-color: #dc3545; }
+.kanban { background-color: #ffc107; color: black; }
+.xp { background-color: #0dcaf0; }
+.hibridas { background-color: #212529; }
+
+/* Botones con contorno azul (Jira y Regresar) */
+.titulo-tablero {
+    font-size: 1.6em;
+    margin-bottom: 20px;
+}
+
+.btn-outline {
+    display: inline-block;
+    border: 1px solid #0d6efd; /* Borde azul fino */
+    color: #0d6efd; /* Texto azul */
+    background-color: transparent;
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 1.1em;
+}
+
+.btn-outline:hover {
+    background-color: #f4f8ff;
+}
+
+.seccion-regresar {
+    margin-bottom: 30px; /* Espacio antes de empezar el texto final */
+}
+
+/* TEXTO FINAL (Más grande, negro y espaciado) */
+.texto-final {
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.texto-final p {
+    color: #000000; /* Negro puro */
+    font-size: 1.9em; /* Letra grande */
+    margin: 35px 0; /* Margen muy amplio arriba y abajo para alargar la sección */
+    font-weight: bold;
+  
+}
+
+.texto-final p.alumno {
+    font-size: 1.8em; /* Nombre del alumno aún más grande */
+    font-weight: bold;
+}
+
+/* ========================================= */
+/* ESTILOS DE LA VENTANA MODAL (CARTA)       */
+/* ========================================= */
+
+.modal-fondo {
+    display: none; /* Oculto por defecto */
+    position: fixed; /* Se queda fijo en la pantalla */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Fondo negro semitransparente */
+    z-index: 1000; /* Asegura que esté encima de todo */
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-contenido {
+    background-color: #ffffff;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 800px; /* Ancho máximo de la carta */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: aparecer 0.3s ease; /* Efecto suave al abrir */
+}
+
+.modal-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.modal-cabecera h3 {
+    margin: 0;
+    font-size: 1.2em;
+    font-weight: 500;
+}
+
+.btn-cerrar {
+    background: none;
+    border: none;
+    font-size: 1.8em;
+    color: #888;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.btn-cerrar:hover {
+    color: #000;
+}
+
+.modal-cuerpo {
+    padding: 0; /* ¡Magia! Esto quita el marco en blanco */
+    text-align: center;
+    /* Las siguientes dos líneas evitan que la imagen se salga de las esquinas redondeadas de abajo */
+    border-bottom-left-radius: 8px; 
+    border-bottom-right-radius: 8px;
+    overflow: hidden;
+}
+
+.img-fluida {
+    width: 100%; /* Fuerza a la imagen a estirarse de lado a lado */
+    height: auto;
+    display: block; /* Elimina un pequeño margen fantasma que a veces queda debajo de las imágenes */
+}
+
+/* Animación para que no aparezca de golpe */
+@keyframes aparecer {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}

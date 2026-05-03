@@ -1,0 +1,62 @@
+Actividad:
+Utilizando el modelo tradicional en cascada, genera un modelo paso a paso para la creacion de un sistema que adminsitre los recursos materiales de sirugias en quirofanos en un hospital 
+es decir son 5 pasos el primero es analizis y nosotros somos los mejores programadores de durango y todos los hospitales tienen el problema de que no saben cuanto de cada producto tiene y si ya lo usaron, podemosusar arduino ia y mas. necesitamos crear los 5 pasos en bace de esto.
+
+1-Análisis 
+Nos dimos cuenta de que en los hospitales no saben bien cuantos materiales tienen ni cuales ya usaron en las cirugias. Por eso se necesita un sistema que controle todo y avise cuando algo se este acabando, usando tecnologias como arduino, Qr's, IA o sensores.
+
+2-Diseño
+Se planea como va a funcionar el sistema: una base de datos, una app o sistema para ver el inventario
+
+3-Implementacion
+4-Verificacion
+5-Mantenimiento
+
+
+---------------------------------------------------------------------------------
+MODELO V
+
+### 1. Análisis de Requisitos
+
+En esta fase se identifican las necesidades del hospital respecto al control de materiales quirúrgicos. Se detecta la falta de información precisa sobre inventarios, consumo por cirugía y niveles mínimos de stock.
+
+Se establecen requisitos claros, como:
+
+* Registro automático de materiales utilizados.
+* Control en tiempo real del inventario.
+* Alertas por escasez de insumos.
+* Uso de tecnologías como **Arduino, sensores, códigos QR e inteligencia artificial**.
+
+Prueba asociada: Validación de requisitos con el personal médico y administrativo.
+
+
+### 2. Diseño del Sistema
+
+Se define la arquitectura general del sistema, incluyendo la base de datos, la aplicación de gestión y la integración con dispositivos físicos. Se establecen los flujos de información y las interfaces de usuario.
+
+Prueba asociada: Pruebas de diseño para verificar que la arquitectura cumpla con los requisitos definidos.
+
+
+### 3. Diseño Detallado
+
+Se especifican los módulos del sistema, las funciones, la comunicación con sensores y la lógica de control del inventario.
+
+Prueba asociada: Pruebas unitarias para validar el correcto funcionamiento de cada módulo.
+
+
+### 4. Implementación
+
+Se desarrolla el sistema conforme al diseño detallado, integrando software y hardware. Se programan las funcionalidades del sistema y se conectan los dispositivos físicos.
+
+Prueba asociada: Pruebas de integración para asegurar que los módulos trabajen correctamente entre sí.
+
+
+### 5. Validación y Mantenimiento
+
+El sistema completo es probado en un entorno real o simulado del hospital para verificar que cumpla con los requisitos iniciales y satisfaga las necesidades del usuario final.
+
+Posteriormente, se realiza mantenimiento continuo para corregir errores, optimizar el rendimiento y adaptar el sistema a nuevas necesidades.
+
+Prueba asociada: Pruebas de aceptación realizadas por los usuarios finales.
+
+

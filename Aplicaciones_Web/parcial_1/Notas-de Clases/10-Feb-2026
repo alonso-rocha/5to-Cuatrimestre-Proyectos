@@ -1,0 +1,24 @@
+Que es JavaScript?
+JavaScript es un lenguaje de programación interpretado de alto nivel, esencial para crear páginas web interactivas y dinámicas. Junto con HTML y CSS, forma las tres tecnologías fundamentales de la web, permitiendo funcionalidades como animaciones, actualización de contenidos sin recargar la página y validación de formularios.
+
+Que puede hacer JavaScript?
+JavaScript es el lenguaje de programación de la web.
+Puede calcular,manipular y validar datos.
+Puede actualizar y cambiar tanto HTML como CSS.
+
+DOM(Document Object Module)
+El DOM(Document Object Module o Modelo de Objetos del Documento) es una interfaz de programación que representa los documentos HTML o XML como una estructura de árbol, donde cada elemento es un nodo. Actúa como un puente entre el código JavaScript y la estructura de la página, permitiendo modificar, crear o eliminar elementos, estilos y contenidos dinamicamente.
+
+El DOM es un modelo de objetos para documentos HTML.
+                Document
+                    |
+              Root element: <html>
+                |               |
+      Element:<head>           Element:<body>
+            |                    |          |
+     Element:<title>       Element:<a>     Element:<h1>
+            |                    |              |
+     Text:"My titl"      Atribute:"href"   Text:"My header"
+
+El DOM es un árbol de nodos que representa una página HTML.
+

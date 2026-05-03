@@ -1,0 +1,69 @@
+/* Fuente similar a la de la imagen */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5; /* Color de fondo suave para que resalte la tarjeta */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Contenedor blanco con sombra */
+.download-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 30px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 100%;
+    max-width: 700px;
+}
+
+h1 {
+    color: #1a73e8;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #666;
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+/* Grupo de botones */
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Espacio entre botones */
+}
+
+/* Estilo base de los botones */
+.btn {
+    text-decoration: none;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 20px;
+    transition: transform 0.2s, background-color 0.2s;
+    text-transform: uppercase;
+}
+
+.btn:hover {
+    transform: translateY(-2px); /* Efecto sutil al pasar el mouse */
+    filter: brightness(1.1);
+}
+
+/* Colores específicos */
+.btn-blue {
+    background-color: #0d6efd;
+}
+
+.btn-green {
+    background-color: #198754;
+}
+
+.btn-dark {
+    background-color: #212529;
+}

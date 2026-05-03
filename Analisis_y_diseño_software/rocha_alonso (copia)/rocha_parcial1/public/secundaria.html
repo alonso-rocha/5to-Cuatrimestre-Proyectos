@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Descargas</title>
+    <style>
+
+        body {
+            background-color: #f0f2f5; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+
+        .download-card {
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .title {
+            color: #6332fa; 
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+
+        .btn {
+            display: block;
+            padding: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+
+        .btn-purple {
+            background-color: #6332fa;
+        }
+
+        .btn-green {
+            background-color: #00965e;
+        }
+
+        .btn-dark {
+            background-color: #212529;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="download-card">
+        <h1 class="title">Centro de Descargas</h1>
+        <p class="subtitle">Haz clic en los botones para obtener tus archivos PDF.</p>
+
+        <div class="button-container">
+            <a href="comandos.pdf" download class="btn btn-purple">
+                COMANDOS BÁSICOS DE REACT
+            </a>
+
+            <a href="ieee.pdf" download class="btn btn-green">
+                ISO / ESTANDAR IEEE
+            </a>
+
+            <a href="requerimientos.pdf" download class="btn btn-dark">
+                REQUERIMIENTOS FUNCIONALES Y NO FUNCIONALES
+            </a>
+
+            <a href="sha_256.pdf" download class="btn btn-dark">
+                CÓDIGO PYTHON ALGORITMO SHA-256
+            </a>
+
+            <a href="/" class="btn btn-dark" style="margin-top: 10px; opacity: 0.9;">
+                REGRESAR AL PROYECTO PRINCIPAL
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

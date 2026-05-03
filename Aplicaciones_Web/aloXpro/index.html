@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>aloXpro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- INICIO -->
+  <header id="inicio">
+    <h1 id="logo">
+      alo<span id="x">X</span>pro
+    </h1>
+    <p class="terminal">
+      > sistema activo<br>
+      > acceso concedido
+    </p>
+  </header>
+
+  <!-- HABILIDADES -->
+  <section id="skills">
+    <h2>> Habilidades</h2>
+
+    <div class="skill">
+      <span>HTML</span>
+      <span>75%</span>
+      <div class="barra">
+        <div class="progreso html"></div>
+      </div>
+    </div>
+
+    <div class="skill">
+      <span>CSS</span>
+      <span>65%</span>
+      <div class="barra">
+        <div class="progreso css"></div>
+      </div>
+    </div>
+
+    <div class="skill">
+      <span>JavaScript</span>
+      <span>40%</span>
+      <div class="barra">
+        <div class="progreso js"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos">
+    <h2>> Proyectos</h2>
+    <ul>
+      <li>[01] Pagina personal aloXpro</li>
+      <li>[02] Proyecto escolar</li>
+      <li>[03] En construccion</li>
+    </ul>
+  </section>
+
+  <!-- GUSTOS -->
+  <section id="gustos">
+    <h2>> Cosas que me gustan</h2>
+    <p>
+      Tecnologia<br>
+      Programacion<br>
+      Videojuegos<br>
+      Diseño
+    </p>
+  </section>
+
+  <!-- ZONA RANDOM -->
+  <section id="random">
+    <h2>> Zona Random</h2>
+    <p class="terminal">
+      > ejecutando script<br>
+      > error 404: aburrimiento no encontrado
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="contacto.html">CONTACTO</a>
+  </footer>
+
+  <!-- EASTER EGG -->
+  <div id="sobre-mi" class="oculto">
+    <p>
+      > Sobre mi<br>
+      > Soy aloXpro<br>
+      > Me gusta la tecnologia y crear cosas
+    </p>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    let clicks = 0;
+    const x = document.getElementById("x");
+    const sobreMi = document.getElementById("sobre-mi");
+
+    x.addEventListener("click", () => {
+      clicks++;
+      if (clicks === 4) {
+        sobreMi.style.display = "block";
+      }
+    });
+  </script>
+
+</body>
+</html>

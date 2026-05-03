@@ -1,0 +1,123 @@
+// -------- Pines --------
+const int botonIncendio = 32;
+const int botonIntrusion = 33;
+const int botonFalla = 35;
+const int led = 2;
+
+
+// -------- Estructura Emergencia --------
+struct Emergencia {
+  String tipo;
+  int hora;
+};
+
+
+// -------- Cola --------
+Emergencia cola[10];
+
+int frente = 0;
+int fin = 0;
+int cantidad = 0;
+
+
+// -------- Encolar --------
+void enqueue(String tipo, int hora){
+
+  if(cantidad >= 10){
+    Serial.println("Cola llena");
+    return;
+  }
+
+  cola[fin].tipo = tipo;
+  cola[fin].hora = hora;
+
+  fin = (fin + 1) % 10;
+  cantidad++;
+
+  Serial.print("Evento agregado: ");
+  Serial.println(tipo);
+}
+
+
+// -------- Desencolar --------
+Emergencia dequeue(){
+
+  Emergencia e;
+
+  if(cantidad == 0){
+    e.tipo="";
+    e.hora=0;
+    return e;
+  }
+
+  e = cola[frente];
+
+  frente = (frente + 1) % 10;
+  cantidad--;
+
+  return e;
+}
+
+
+// -------- Setup --------
+void setup(){
+
+  Serial.begin(115200);
+
+  pinMode(botonIncendio, INPUT_PULLUP);
+  pinMode(botonIntrusion, INPUT_PULLUP);
+  pinMode(botonFalla, INPUT_PULLUP);
+
+  pinMode(led, OUTPUT);
+
+  Serial.println("Sistema de Emergencias Iniciado");
+}
+
+
+// -------- Loop --------
+void loop(){
+
+  int tiempo = millis()/1000;
+
+  // detectar botones
+
+  if(digitalRead(botonIncendio) == LOW){
+    enqueue("Incendio", tiempo);
+    delay(300);
+  }
+
+  if(digitalRead(botonIntrusion) == LOW){
+    enqueue("Intrusion", tiempo);
+    delay(300);
+  }
+
+  if(digitalRead(botonFalla) == LOW){
+    enqueue("Falla Electrica", tiempo);
+    delay(300);
+  }
+
+
+  // procesar cola
+
+  if(cantidad > 0){
+
+    Emergencia e = dequeue();
+
+    Serial.println("------ Emergencia ------");
+    Serial.print("Tipo: ");
+    Serial.println(e.tipo);
+
+    Serial.print("Hora: ");
+    Serial.println(e.hora);
+
+    Serial.print("Pendientes: ");
+    Serial.println(cantidad);
+
+    digitalWrite(led, HIGH);
+    delay(2000);
+    digitalWrite(led, LOW);
+
+  }
+
+  delay(200);
+}

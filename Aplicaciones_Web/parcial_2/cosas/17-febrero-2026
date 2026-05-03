@@ -1,0 +1,12 @@
+Desarrollo Guiado por Pruebas (TDD)
+
+Que es?
+Es una logica de ingenieria de software donde se escriben las pruebas blablabla
+
+
+El ciclo de TDD (Rojo-Verde-Refactor)
+1. Red (Rojo): Se escribe una prueba para una nueva funcionalidad y se verifica que falla, ya que el código aún no existe.
+2. Green (Verde): Se escribe el código mínimo necesario para que la prueba pase.
+3. Refactor (Refactorizar): Se mejora el código escrito sin cambiar su compoortamiento, eliminando duplicidad y mejorando la escritura.
+
+

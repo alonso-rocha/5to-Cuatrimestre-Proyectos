@@ -1,0 +1,3 @@
+npx espo start
+npx expo start --tunel
+npx expo start --web
